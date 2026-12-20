@@ -121,3 +121,13 @@ def test():
 
 if __name__ == '__main__':
     test()
+
+
+def test_lexer_no_invalid_escape_syntax_warning():
+    import pathlib
+    import warnings
+    lexer_path = pathlib.Path(__file__).resolve().parents[2] / "pyverilog" / "vparser" / "lexer.py"
+    source = lexer_path.read_text(encoding="utf-8")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", SyntaxWarning)
+        compile(source, str(lexer_path), "exec")
