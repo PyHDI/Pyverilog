@@ -93,15 +93,25 @@ pip3 install jinja2 ply
 Optional installation for testing
 --------------------
 
-These are required for automatic testing of **tests**.
-We recommend to install these testing library to verify experimental features.
+From the repository root, install Pyverilog with its test dependencies
+(pytest 7.4.4 or later) and run the test suite.
 
-- pytest: 3.8.1 or later
-- pytest-pythonpath: 0.7.3 or later
+```sh
+python3 -m pip install ".[test]"
+python3 -m pytest tests
+```
 
+To measure statement and branch coverage for the Python code in `pyverilog/`,
+run the following commands from the repository root.
+
+```sh
+python3 -m pip install ".[test,coverage]"
+make coverage
 ```
-pip3 install pytest pytest-pythonpath
-```
+
+The terminal report combines statements and branches in the `Cover` column.
+Open `htmlcov/index.html` to inspect missed lines and branches, or use
+`coverage.json` for the individual counts.
 
 Optional installation for visualization
 --------------------

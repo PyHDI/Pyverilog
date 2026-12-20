@@ -22,7 +22,8 @@ setup(name='pyverilog',
                     'pyverilog.ast_code_generator': ['template/*'], },
       install_requires=['Jinja2>=2.10', 'ply>=3.4'],
       extras_require={
-          'test': ['pytest>=3.8.1', 'pytest-pythonpath>=0.7.3'],
+          'test': ['pytest>=7.4.4'],
+          'coverage': ['coverage>=7'],
           'graph': ['pygraphviz>=1.3.1'],
       },
       )

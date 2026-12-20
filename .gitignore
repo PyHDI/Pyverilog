@@ -1,3 +1,6 @@
 *.pyc
 *.out
 parsetab.py
+/.coverage
+/coverage.json
+/htmlcov/

@@ -1,0 +1,9 @@
+[run]
+branch = True
+source = pyverilog
+omit = */parsetab.py
+
+[report]
+# Jinja2 compiles Verilog templates with .txt filenames.
+include = *.py
+precision = 2

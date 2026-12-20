@@ -4,12 +4,11 @@ set -e
 mkdir python
 cd python
 virtualenv --python=python .
-source bin/activate
+. bin/activate
 
 git clone https://github.com/PyHDI/Pyverilog.git
 cd Pyverilog
-python setup.py install
-pip install pytest pytest-pythonpath
+python -m pip install ".[test]"
 mv pyverilog pyverilog.old
 
 python -m pytest -vv .
