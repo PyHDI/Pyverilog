@@ -93,14 +93,12 @@ pip3 install jinja2 ply
 Optional installation for testing
 --------------------
 
-These are required for automatic testing of **tests**.
-We recommend to install these testing library to verify experimental features.
+From the repository root, install Pyverilog with its test dependencies
+(pytest 7.4.4 or later) and run the test suite.
 
-- pytest: 3.8.1 or later
-- pytest-pythonpath: 0.7.3 or later
-
-```
-pip3 install pytest pytest-pythonpath
+```sh
+python3 -m pip install ".[test]"
+python3 -m pytest tests
 ```
 
 Optional installation for visualization
