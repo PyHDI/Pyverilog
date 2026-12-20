@@ -101,6 +101,18 @@ python3 -m pip install ".[test]"
 python3 -m pytest tests
 ```
 
+To measure statement and branch coverage for the Python code in `pyverilog/`,
+run the following commands from the repository root.
+
+```sh
+python3 -m pip install ".[test,coverage]"
+make coverage
+```
+
+The terminal report combines statements and branches in the `Cover` column.
+Open `htmlcov/index.html` to inspect missed lines and branches, or use
+`coverage.json` for the individual counts.
+
 Optional installation for visualization
 --------------------
 

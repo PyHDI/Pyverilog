@@ -1,5 +1,6 @@
 include README.md
 include LICENSE
+include .coveragerc
 include pytest.ini
 include .travis.yml
 include Makefile

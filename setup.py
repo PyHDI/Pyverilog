@@ -23,6 +23,7 @@ setup(name='pyverilog',
       install_requires=['Jinja2>=2.10', 'ply>=3.4'],
       extras_require={
           'test': ['pytest>=7.4.4'],
+          'coverage': ['coverage>=7'],
           'graph': ['pygraphviz>=1.3.1'],
       },
       )
