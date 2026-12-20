@@ -18,6 +18,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 import sys
 import os
+import tempfile
 import pathlib
 from ply.yacc import yacc
 
@@ -2325,12 +2326,18 @@ class ParseError(Exception):
 
 class VerilogCodeParser(object):
 
-    def __init__(self, filelist, preprocess_output='preprocess.output',
+    def __init__(self, filelist, preprocess_output=None,
                  preprocess_include=None,
                  preprocess_define=None,
                  outputdir=".",
                  debug=True
                  ):
+        if preprocess_output is None:
+            tmp = tempfile.NamedTemporaryFile(
+                prefix="pyverilog_preprocess_", suffix=".output", delete=False
+            )
+            tmp.close()
+            preprocess_output = tmp.name
         self.preprocess_output = preprocess_output
         self.directives = ()
         self.preprocessor = VerilogPreprocessor(filelist, preprocess_output,
@@ -2340,11 +2347,14 @@ class VerilogCodeParser(object):
 
     def preprocess(self):
         self.preprocessor.preprocess()
-        text = open(self.preprocess_output).read()
-        os.remove(self.preprocess_output)
-        return text
+        try:
+            with open(self.preprocess_output) as f:
+                return f.read()
+        finally:
+            if os.path.exists(self.preprocess_output):
+                os.remove(self.preprocess_output)
 
-    def parse(self, preprocess_output='preprocess.output', debug=0):
+    def parse(self, preprocess_output=None, debug=0):
         text = self.preprocess()
         ast = self.parser.parse(text, debug=debug)
         self.directives = self.parser.get_directives()

@@ -89,3 +89,16 @@ def test():
 
 if __name__ == '__main__':
     test()
+
+
+def test_default_preprocess_output_is_unique_per_instance():
+    from pyverilog.vparser.parser import VerilogCodeParser
+
+    p1 = VerilogCodeParser([])
+    p2 = VerilogCodeParser([])
+    try:
+        assert p1.preprocess_output != p2.preprocess_output
+    finally:
+        for p in (p1, p2):
+            if os.path.exists(p.preprocess_output):
+                os.remove(p.preprocess_output)
