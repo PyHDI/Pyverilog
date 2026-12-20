@@ -571,6 +571,9 @@ class ASTCodeGenerator(ConvertVisitor):
     def visit_Sll(self, node):
         return self.visit_Operator(node)
 
+    def visit_Sla(self, node):
+        return self.visit_Operator(node)
+
     def visit_Srl(self, node):
         return self.visit_Operator(node)
 
