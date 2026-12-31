@@ -338,30 +338,19 @@ class VerilogParser(object):
 
     def p_ioports(self, p):
         'ioports : ioports COMMA ioport'
-        if isinstance(p[3], str):
-            t = None
-            for r in reversed(p[1]):
-                if isinstance(r.first, Input):
-                    t = Ioport(Input(name=p[3], width=r.first.width, lineno=p.lineno(3)),
-                               lineno=p.lineno(3))
-                    break
-                if isinstance(r.first, Output) and r.second is None:
-                    t = Ioport(Output(name=p[3], width=r.first.width, lineno=p.lineno(3)),
-                               lineno=p.lineno(3))
-                    break
-                if isinstance(r.first, Output) and isinstance(r.second, Reg):
-                    t = Ioport(Output(name=p[3], width=r.first.width, lineno=p.lineno(3)),
-                               Reg(name=p[3], width=r.first.width,
-                                   lineno=p.lineno(3)),
-                               lineno=p.lineno(3))
-                    break
-                if isinstance(r.first, Inout):
-                    t = Ioport(Inout(name=p[3], width=r.first.width, lineno=p.lineno(3)),
-                               lineno=p.lineno(3))
-                    break
-            p[0] = p[1] + (t,)
-        else:
-            p[0] = p[1] + (p[3],)
+        port = p[3]
+        if isinstance(port, str):
+            # A bare name continues the immediately preceding declaration.
+            # Unpacked dimensions belong to individual names, not the group.
+            previous = p[1][-1]
+            lineno = p.lineno(3)
+            attrs = dict(name=port, width=previous.first.width,
+                         signed=previous.first.signed, lineno=lineno)
+            first = type(previous.first)(**attrs)
+            second = (type(previous.second)(**attrs)
+                      if previous.second is not None else None)
+            port = Ioport(first, second, lineno=lineno)
+        p[0] = p[1] + (port,)
         p.set_lineno(0, p.lineno(1))
 
     def p_ioports_one(self, p):
