@@ -10,6 +10,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 import sys
 import os
+import operator
 
 import pyverilog.utils.signaltype as signaltype
 from pyverilog.dataflow.dataflow import *
@@ -63,12 +64,44 @@ def _remove_reset_cond(cond):
     return cond
 
 
-def active_constant(termname, node, op='>', value=0):
+# Comparison operators accepted by active_constant() and the active condition
+# analyzers.  The table is an explicit allow-list: no Python source is ever
+# built from Verilog data or caller supplied strings.
+_COMPARE_OPS = {
+    '>': operator.gt,
+    '>=': operator.ge,
+    '<': operator.lt,
+    '<=': operator.le,
+    '==': operator.eq,
+    '!=': operator.ne,
+}
+
+
+def is_numeric_constant(node):
+    """Return True if node is a DFEvalValue holding a numeric constant.
+
+    String constants are rejected: a Verilog string literal (DFStringConst)
+    keeps its raw text as the constant value, and text must never be parsed
+    as a number or as Python code.
+    """
     if not isinstance(node, DFEvalValue):
         return False
-    if not eval(str(node.value) + op + str(value)):
+    if node.isstring:
         return False
-    return True
+    return isinstance(node.value, (int, float))
+
+
+def compare_constant(value, op, operand):
+    """Compare a numeric value with operand using an allowed comparison operator."""
+    if op not in _COMPARE_OPS:
+        raise ValueError('Unsupported comparison operator: %r' % (op,))
+    return _COMPARE_OPS[op](value, operand)
+
+
+def active_constant(termname, node, op='>', value=0):
+    if not is_numeric_constant(node):
+        return False
+    return compare_constant(node.value, op, value)
 
 
 def active_modify(termname, node):
