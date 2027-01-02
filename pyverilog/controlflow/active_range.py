@@ -81,9 +81,8 @@ class VerilogActiveAnalyzer(VerilogControlflowAnalyzer):
         activekeys = []
         for _condlist, func in funcdict.items():
             condlist = splitter.remove_reset_condlist(_condlist)
-            if isinstance(func, DFEvalValue):
-                e = eval('func.value' + op + str(conditionvalue))
-                if e:
+            if splitter.is_numeric_constant(func):
+                if splitter.compare_constant(func.value, op, conditionvalue):
                     activekeys.append(condlist)
         return activekeys
 
